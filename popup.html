@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>금나래 안전 지킴이</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+      --card-bg: rgba(255, 255, 255, 0.35);
+      --card-border: rgba(250, 204, 21, 0.4);
+      --text-main: #451a03;
+      --text-sub: #78350f;
+      --border-color: rgba(253, 224, 71, 0.3);
+      --sub-btn-bg: rgba(254, 240, 138, 0.4);
+      --sub-btn-hover: rgba(253, 224, 71, 0.6);
+      --sub-btn-text: #451a03;
+      --primary-yellow: #eab308;
+      --primary-yellow-hover: #ca8a04;
+      --shadow-color: rgba(202, 138, 4, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #18181b 100%, #27272a 0%);
+      --card-bg: rgba(24, 24, 27, 0.4);
+      --card-border: rgba(234, 179, 8, 0.3);
+      --text-main: #fef08a;
+      --text-sub: #fde047;
+      --border-color: rgba(63, 63, 70, 0.5);
+      --sub-btn-bg: rgba(39, 39, 42, 0.6);
+      --sub-btn-hover: rgba(63, 63, 70, 0.8);
+      --sub-btn-text: #fef08a;
+      --primary-yellow: #eab308;
+      --primary-yellow-hover: #ca8a04;
+      --shadow-color: rgba(0, 0, 0, 0.2);
+    }
+
+    html, body {
+      background: var(--bg-gradient) !important;
+      color: var(--text-main) !important;
+      margin: 0;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    body {
+      width: 340px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-center-character {
+      position: absolute;
+      top: 135px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      opacity: 0.95; 
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 6px 16px rgba(202, 138, 4, 0.15));
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px var(--shadow-color);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mascot-icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(202, 138, 4, 0.2));
+    }
+
+    .title-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+    }
+
+    .security-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ca8a04;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    [data-theme="dark"] .security-badge {
+      color: #fde047;
+    }
+
+    .theme-toggle {
+      background: var(--sub-btn-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--sub-btn-hover);
+      transform: scale(1.05);
+    }
+
+    .btn-main {
+      width: 100%;
+      background-color: var(--primary-yellow);
+      color: #ffffff;
+      border: none;
+      padding: 14px 10px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.35);
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+      white-space: nowrap;
+      box-sizing: border-box;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-main:hover {
+      background-color: var(--primary-yellow-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.45);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .list-container {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      max-height: 190px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .app-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      background: rgba(254, 240, 138, 0.2);
+    }
+
+    [data-theme="dark"] .app-item {
+      background: rgba(39, 39, 42, 0.4);
+    }
+
+    .app-item:last-child {
+      border-bottom: none;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .status-dot.online {
+      background-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+    }
+
+    .status-dot.offline {
+      background-color: #94a3b8;
+    }
+
+    .btn-sub {
+      background: var(--sub-btn-bg);
+      color: var(--sub-btn-text);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-sub:hover {
+      background: var(--sub-btn-hover);
+    }
+
+    .mascot-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 4px;
+    }
+
+    .mini-mascot {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(202, 138, 4, 0.2));
+      transition: transform 0.2s ease;
+    }
+
+    .mini-mascot:hover {
+      transform: scale(1.15);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .btn-text {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .btn-text:hover {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <img src="gumnarae_touch.png" class="bg-center-character" alt="">
+
+  <div class="glass-card">
+    <div class="header">
+      <div class="header-left">
+        <img src="gumnarae_hello.png" class="mascot-icon" alt="금나래">
+        <div class="title-wrapper">
+          <span class="title">금나래 안전 지킴이</span>
+          <span class="security-badge">🛡️ SECURE PROTECTION</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="theme-toggle" title="화면 모드 전환">☀️</button>
+      </div>
+    </div>
+
+    <button id="btn-quick-logout" class="btn-main">
+      <span>🔒</span> 안전한 로그아웃하기
+    </button>
+
+    <div class="section-title">연동 사이트 목록</div>
+
+    <div id="app-list" class="list-container">
+      <!-- 동적 생성 영역 -->
+    </div>
+
+    <div class="mascot-bar">
+      <img src="gumnarae_hello.png" class="mini-mascot" title="안녕!">
+      <img src="gumnarae_love.png" class="mini-mascot" title="반함!">
+      <img src="gumnarae_touch.png" class="mini-mascot" title="감동!">
+      <img src="gumnarae_joy.png" class="mini-mascot" title="기쁨!">
+    </div>
+
+    <div class="footer">
+      <button id="btn-refresh" class="btn-text">🔄 목록 새로고침</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
